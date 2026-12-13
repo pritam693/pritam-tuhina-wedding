@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pritam and Tuhina wedding</title>
+<meta name="claude:search" content="An animated wedding invitation website for Pritam and Tuhina, with an envelope that opens, falling marigold petals, a live countdown, a swipeable photo gallery, event details and an RSVP form. Sindoor red, ivory and marigold gold, in a modern Bengali wedding style. Also called an e-invite or wedding microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#a3101c;--deep:#5e0710;--ivory:#fff8ef;--gold:#f0a91b;--ink:#2a0a0d;--soft:#f6e3d3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Italiana,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,6vw,56px);color:var(--red)}
+.bn{font-family:'Noto Serif Bengali',serif}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+
+<style>
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#c4182a,var(--deep) 75%);transition:opacity 1.2s ease .9s,visibility 0s 2.1s}
+#gate.open{opacity:0;visibility:hidden}
+.env{position:relative;width:min(340px,82vw);aspect-ratio:4/3;perspective:900px;cursor:pointer;border:0;background:none;padding:0}
+.env .body{position:absolute;inset:0;background:var(--ivory);border-radius:6px;box-shadow:0 30px 60px #0007}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#f3e2cf;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s cubic-bezier(.6,0,.3,1);z-index:3}
+.env .pocket{position:absolute;inset:0;background:#efd8bf;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:6px;z-index:2}
+.env .card{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:#fff;border:1px solid #e9c98a;z-index:1;display:grid;place-items:center;text-align:center;color:var(--red);font-family:Italiana,serif;font-size:26px;transition:transform 1s cubic-bezier(.3,.9,.3,1) .5s}
+.seal{position:absolute;left:50%;top:58%;width:74px;height:74px;margin:-37px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0323f,#7d0a14);color:var(--gold);display:grid;place-items:center;font:24px Italiana,serif;z-index:4;box-shadow:0 6px 14px #0006;transition:transform .6s,opacity .4s;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#gate.open .flap{transform:rotateX(180deg);z-index:0}
+#gate.open .seal{opacity:0;transform:scale(.3)}
+#gate.open .card{transform:translateY(-55%)}
+.hint{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:#ffe9c4;letter-spacing:.04em;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+</style>
+<div id="gate">
+  <button class="env" id="envBtn" aria-label="Open the invitation">
+    <div class="body"></div>
+    <div class="card">You're invited</div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal">P&amp;T</div>
+  </button>
+  <p class="hint">Tap the seal to open</p>
+</div>
+
+<style>
+.hero{position:relative;min-height:100svh;background:var(--red);color:var(--ivory);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:40px;padding:60px max(20px,calc((100vw - 1180px)/2));overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 75% 50%,#ffffff08 0 6deg,transparent 6deg 12deg);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero>*{position:relative}
+.hero .bn{font-size:clamp(22px,3vw,30px);color:var(--gold)}
+.hero h1{font-size:clamp(60px,11vw,132px);margin:14px 0 6px}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg)}
+body.ready .hero h1 span{animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.amp{color:var(--gold);font-size:.7em}
+.when{font-size:clamp(18px,2.2vw,22px);margin:18px 0 28px;opacity:.95}
+.when b{color:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--gold);color:var(--deep);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0004}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.arch{justify-self:center;width:min(420px,100%);aspect-ratio:3/4.2;border-radius:999px 999px 24px 24px;overflow:hidden;border:6px solid var(--gold);box-shadow:0 0 0 12px #ffffff14,0 40px 80px #0006;animation:float 6s ease-in-out infinite}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.15);transition:transform 2.5s ease}
+body.ready .arch img{transform:scale(1)}
+@keyframes float{50%{transform:translateY(-14px)}}
+.scrollcue{position:absolute;bottom:22px;left:50%;width:26px;height:42px;margin-left:-13px;border:2px solid #fff8;border-radius:20px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:var(--gold);border-radius:2px;animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(14px);opacity:0}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding-top:40px;padding-bottom:80px;gap:28px}.arch{width:min(300px,78vw);order:-1}}
+</style>
+<header class="hero" id="top">
+  <div>
+    <div class="bn">শুভ বিবাহ</div>
+    <h1><span>Pritam</span> <span class="amp">&amp;</span> <span>Tuhina</span></h1>
+    <p class="when">Together with our families, we invite you to celebrate our wedding on <b>Sunday, 25 April 2027</b> in Dum Dum, Kolkata.</p>
+    <a class="btn" href="#rsvp">RSVP now</a>
+  </div>
+  <div class="arch"><img src="img/p5.jpg" alt="Pritam and Tuhina smiling under a floral archway"></div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</header>
+
+<style>
+.count{background:var(--deep);color:var(--ivory);padding:70px 0;text-align:center}
+.count p{margin:0 0 24px;color:#ffd99a}
+.cd{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);flex-wrap:wrap}
+.cd div{width:clamp(72px,18vw,140px);padding:18px 0;border:1px solid #ffffff2a;border-radius:18px;background:#ffffff0a}
+.cd b{display:block;font:clamp(40px,8vw,72px)/1 Italiana,serif;color:var(--gold)}
+.cd b.tick{animation:tick .5s}
+@keyframes tick{from{transform:translateY(-10px);opacity:.2}}
+.cd span{font-size:14px;opacity:.8}
+</style>
+<section class="count">
+  <div class="wrap reveal">
+    <p>Counting down to the big day</p>
+    <div class="cd" id="cd">
+      <div><b id="cdD">0</b><span>days</span></div>
+      <div><b id="cdH">0</b><span>hours</span></div>
+      <div><b id="cdM">0</b><span>minutes</span></div>
+      <div><b id="cdS">0</b><span>seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.moments{padding:90px 0 70px;background:var(--ivory)}
+.moments .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.moments .head p{margin:6px 0 0;max-width:42ch}
+.nav{display:flex;gap:10px}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--red);background:none;color:var(--red);font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.nav button:hover,.nav button:focus-visible{background:var(--red);color:#fff;outline:none}
+.strip{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(20px,calc((100vw - 1180px)/2)) 40px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.pol{flex:0 0 auto;width:min(270px,70vw);scroll-snap-align:center;background:#fff;padding:12px 12px 16px;box-shadow:0 18px 40px #5e071022;transform:rotate(var(--r));transition:transform .4s cubic-bezier(.2,.9,.3,1.4),box-shadow .4s;cursor:pointer}
+.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.05) translateY(-8px);box-shadow:0 28px 50px #5e071040;outline:none}
+.pol img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pol figcaption{margin-top:10px;text-align:center;font:20px Italiana,serif;color:var(--red)}
+</style>
+<section class="moments" id="moments">
+  <div class="wrap head reveal">
+    <div><h2>Our moments</h2><p>A few favourite frames of us. Tap any photo to see it larger.</p></div>
+    <div class="nav"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0"></div>
+</section>
+
+<style>
+.events{background:var(--soft);padding:90px 0}
+.events h2{text-align:center;margin-bottom:40px}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px}
+.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px #5e071018;transition:transform .4s}
+.card:hover{transform:translateY(-6px)}
+.card .ph{height:240px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform 1.2s}
+.card:hover .ph img{transform:scale(1.08)}
+.card .tx{padding:26px 28px 30px}
+.card h3{font:34px Italiana,serif;color:var(--red);margin:0 0 6px}
+.card .d{font-weight:700;color:var(--deep)}
+.card a{color:var(--red);font-weight:700}
+</style>
+<section class="events" id="events">
+  <div class="wrap">
+    <h2 class="reveal">The celebrations</h2>
+    <div class="ev">
+      <article class="card reveal">
+        <div class="ph"><img src="img/p3.jpg" alt="Pritam and Tuhina looking at each other"></div>
+        <div class="tx">
+          <h3>Wedding ceremony</h3>
+          <p class="d">Sunday, 25 April 2027</p>
+          <p>Join us for the vows, the rituals and a joyful evening with family and friends in Dum Dum, Kolkata.</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Dum+Dum+Kolkata">Open in Maps →</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><img src="img/p9.jpg" alt="Pritam and Tuhina in a garden"></div>
+        <div class="tx">
+          <h3>Reception</h3>
+          <p class="d">Date and time to be shared soon</p>
+          <p>An evening of dinner, music and dancing to celebrate the newlyweds in Dum Dum, Kolkata.</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Dum+Dum+Kolkata">Open in Maps →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.rsvp{background:var(--red);color:var(--ivory);padding:90px 0;position:relative;overflow:hidden}
+.rsvp h2{color:var(--ivory)}
+.rsvp .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px;align-items:center}
+.rsvp .side img{border-radius:24px;border:5px solid var(--gold);transform:rotate(-3deg);box-shadow:0 30px 60px #0005;aspect-ratio:3/4;object-fit:cover;width:min(360px,100%)}
+form{display:grid;gap:16px;margin-top:22px}
+label{display:grid;gap:6px;font-weight:500}
+input,select,textarea{font:16px Manrope,sans-serif;padding:13px 16px;border-radius:14px;border:2px solid #ffffff40;background:#ffffff14;color:#fff;min-height:48px}
+input::placeholder,textarea::placeholder{color:#ffffffa0}
+select option{color:#222}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:#ffffff22}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #ffffff50;cursor:pointer;transition:.25s}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:700}
+.chips input:focus-visible+span{outline:3px solid #fff}
+#done{display:none;padding:26px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff30}
+#done.show{display:block;animation:rise .8s forwards}
+#done a{color:var(--gold);font-weight:700}
+@media(max-width:760px){.rsvp .grid{grid-template-columns:1fr}.rsvp .side{display:none}}
+</style>
+<section class="rsvp" id="rsvp">
+  <div class="wrap grid">
+    <div class="side reveal"><img src="img/p7.jpg" alt="Pritam and Tuhina in yellow at the haldi"></div>
+    <div class="reveal">
+      <h2>Will you join us?</h2>
+      <p>Let us know you're coming and we'll save you a seat (and a plate of mishti).</p>
+      <form id="form">
+        <label>Your name<input id="nm" required placeholder="Full name" autocomplete="name"></label>
+        <div class="chips" role="radiogroup" aria-label="Attending">
+          <label><input type="radio" name="att" value="Joyfully attending" checked><span>Joyfully attending</span></label>
+          <label><input type="radio" name="att" value="Sadly can't make it"><span>Sadly can't make it</span></label>
+        </div>
+        <label>Number of guests<select id="gs"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+        <label>A note for the couple<textarea id="msg" rows="3" placeholder="Your wishes"></textarea></label>
+        <button class="btn" type="submit">Send RSVP</button>
+      </form>
+      <div id="done" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:var(--ivory);text-align:center;padding:70px 20px 50px}
+footer .disp{font-size:clamp(40px,7vw,64px);color:var(--gold)}
+footer button{margin-top:22px;background:none;border:2px solid #ffffff40;color:#fff;border-radius:999px;min-height:48px;padding:0 24px;font:16px Manrope,sans-serif;cursor:pointer}
+footer button:hover{border-color:var(--gold)}
+footer small{display:block;margin-top:28px;opacity:.6}
+#lb{position:fixed;inset:0;z-index:90;background:#1a0306e8;display:none;place-items:center;padding:20px}
+#lb.show{display:grid;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+#lb img{max-height:88vh;border:8px solid #fff;animation:zoom .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zoom{from{transform:scale(.8)}}
+</style>
+<footer>
+  <div class="disp">Pritam &amp; Tuhina</div>
+  <div class="bn" style="margin-top:8px;color:#ffd99a">ভালোবাসা ও আশীর্বাদ নিয়ে আসবেন</div>
+  <button id="shower">Shower us with petals</button>
+  <small>Tap anywhere on the page for a little burst of love</small>
+</footer>
+<div id="lb" role="dialog" aria-label="Photo"><img alt=""></div>
+
+<script>
+{
+const photos=[["p5","Us"],["p2","That look"],["p1","Stolen glance"],["p7","Haldi vibes"],["p8","Sunny days"],["p4","Hand in hand"],["p6","Smiles"],["p9","Our favourite"],["p3","Forever"]];
+const strip=document.getElementById('strip');
+strip.innerHTML=photos.map((p,i)=>`<figure class="pol" tabindex="0" style="--r:${[-4,3,-2,5,-3,2,-5,3,-1][i]}deg"><img loading="lazy" src="img/${p[0]}.jpg" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join('');
+const items=[...strip.children];
+const step=d=>{const w=items[0].offsetWidth+26;strip.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+items.forEach(f=>{const open=()=>{lbi.src=f.querySelector('img').src;lbi.alt=f.querySelector('img').alt;lb.classList.add('show')};f.onclick=open;f.onkeydown=e=>{if(e.key==='Enter')open()}});
+lb.onclick=()=>lb.classList.remove('show');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show')});
+
+/* countdown */
+const target=new Date(2027,3,25,18,0,0);
+const ids=['cdD','cdH','cdM','cdS'].map(i=>document.getElementById(i));
+const tickCd=()=>{let s=Math.max(0,Math.floor((target-new Date())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+ids.forEach((el,i)=>{const t=String(v[i]);if(el.textContent!==t){el.textContent=t;el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}})};
+tickCd();setInterval(tickCd,1000);
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* petals */
+const cv=document.getElementById('petals'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,petals=[],bursts=[];
+const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+const cols=['#f0a91b','#f6c445','#e8571f','#d8222f','#ffffff'];
+const mk=(x,y,burst)=>({x,y,r:5+Math.random()*7,c:cols[Math.random()*cols.length|0],a:Math.random()*6.28,va:(Math.random()-.5)*.08,vx:burst?(Math.random()-.5)*7:(Math.random()-.5)*.6,vy:burst?-Math.random()*7-1:.6+Math.random()*1.2,sw:Math.random()*6.28,life:burst?90:1e9,heart:burst&&Math.random()<.5});
+let ambient=0;
+const drawHeart=(r)=>{cx.beginPath();cx.moveTo(0,r*.3);cx.bezierCurveTo(-r,-r*.5,-r*.4,-r*1.2,0,-r*.5);cx.bezierCurveTo(r*.4,-r*1.2,r,-r*.5,0,r*.3);cx.fill()};
+const loop=()=>{cx.clearRect(0,0,W,H);
+ if(petals.length<ambient&&Math.random()<.3)petals.push(mk(Math.random()*W,-20,false));
+ const all=petals.concat(bursts);
+ for(const p of all){p.sw+=.03;p.x+=p.vx+Math.sin(p.sw)*.6;p.y+=p.vy;p.a+=p.va;if(p.life<1e9){p.vy+=.18;p.life--}
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=p.life<1e9?Math.max(0,p.life/90):.85;cx.fillStyle=p.heart?'#e01e37':p.c;
+  if(p.heart)drawHeart(p.r*1.4);else{cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,6.28);cx.fill()}
+  cx.restore()}
+ petals=petals.filter(p=>p.y<H+30);bursts=bursts.filter(p=>p.life>0&&p.y<H+30);
+ requestAnimationFrame(loop)};
+if(!reduce)loop();
+const burst=(x,y,n)=>{if(reduce)return;for(let i=0;i<n;i++)bursts.push(mk(x,y,true))};
+document.addEventListener('pointerdown',e=>{if(e.target.closest('input,select,textarea,label,.pol,#lb'))return;burst(e.clientX,e.clientY,18)});
+document.getElementById('shower').onclick=()=>{for(let i=0;i<70;i++)petals.push(mk(Math.random()*W,-Math.random()*H*.6,false))};
+
+/* gate */
+const gate=document.getElementById('gate');
+document.getElementById('envBtn').onclick=()=>{gate.classList.add('open');setTimeout(()=>{document.body.classList.add('ready');ambient=innerWidth<700?22:40;burst(innerWidth/2,innerHeight/2,60)},900)};
+document.querySelectorAll('.hero h1 span').forEach((s,i)=>s.style.animationDelay=(.2+i*.25)+'s');
+
+/* rsvp */
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+ const n=document.getElementById('nm').value.trim(),a=document.querySelector('[name=att]:checked').value,g=document.getElementById('gs').value,m=document.getElementById('msg').value.trim();
+ const text=`RSVP for Pritam & Tuhina's wedding\nName: ${n}\n${a}\nGuests: ${g}${m?'\nNote: '+m:''}`;
+ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const done=document.getElementById('done');
+ done.innerHTML=`<h3 class="disp" style="font-size:32px;margin:0 0 8px">Thank you, ${esc(n)}!</h3><p style="margin:0 0 14px">${a==='Joyfully attending'?'We can\'t wait to celebrate with you.':'We\'ll miss you, and we\'re grateful for your love.'} Send your reply to us so we get it:</p><a href="https://wa.me/?text=${encodeURIComponent(text)}">Send on WhatsApp →</a>`;
+ e.target.style.display='none';done.classList.add('show');
+ const r=done.getBoundingClientRect();burst(r.left+r.width/2,r.top+40,70)};
+}
+</script>
+</body>
+</html>
