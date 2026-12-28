@@ -41,11 +41,13 @@ img{display:block;max-width:100%}
 .stage .nm i{font:clamp(30px,5vw,48px)/1 'Great Vibes',cursive;color:var(--gold);display:block;margin:2px 0}
 .stage .dt{font-size:16px;opacity:.92;margin-top:6px}
 .stage .btn{margin-top:20px}
+@media(max-width:360px){.stage{padding-left:15%;padding-right:15%}.stage .dt{font-size:13px}}
 @media(max-height:520px){.stage{padding:18vh 20% 3vh}.stage .ht,.stage .rule{display:none}.stage .nm i{display:inline;margin:0 .15em}.stage .btn{margin-top:10px}}
 #gate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #cloth{z-index:2}#pcv{z-index:3}
 .valimg{position:absolute;left:0;right:0;top:0;height:min(44vw,24vh);z-index:4;pointer-events:none;background:url(img/valance.png) center top/auto 100% repeat-x}
 #card{z-index:5}
+.valshade{position:absolute;left:0;right:0;top:0;height:calc(min(44vw,24vh) + 16vh);z-index:3;pointer-events:none;background:linear-gradient(rgba(25,0,4,.45),rgba(25,0,4,.18) 55%,rgba(25,0,4,0))}
 #gate.s2 #card{visibility:hidden}
 .seal{position:absolute;left:50%;top:50%;width:min(340px,48vw,32vh);margin:0;transform:translate(-50%,-50%);z-index:6;border:0;background:none;padding:0;cursor:pointer;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .55s;animation:breathe 3s ease-in-out infinite}
 .seal img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
@@ -69,6 +71,7 @@ img{display:block;max-width:100%}
   </div>
   <canvas id="cloth" aria-hidden="true"></canvas>
   <canvas id="pcv" aria-hidden="true"></canvas>
+  <div class="valshade"></div>
   <div class="valimg"></div>
   <canvas id="card" aria-hidden="true"></canvas>
   <button class="seal" id="envBtn" aria-label="Tap to open the invitation"><img src="img/seal.png" alt=""></button>
@@ -346,21 +349,21 @@ function drawCard(){if(!cg||!GW||!(tA.ok&&tN.ok&&tF.ok))return;
  cg.bindBuffer(cg.ARRAY_BUFFER,cBuf);const l=cg.getAttribLocation(cP,'uv');cg.enableVertexAttribArray(l);cg.vertexAttribPointer(l,2,cg.FLOAT,false,0,0);
  const U=n=>cg.getUniformLocation(cP,n);[[tA,'A'],[tN,'N'],[tF,'F']].forEach(([t,n],i)=>{cg.activeTexture(cg.TEXTURE0+i);cg.bindTexture(cg.TEXTURE_2D,t);cg.uniform1i(U(n),i)});
  const f=1.35*Math.max(GW,GH);cg.uniform2f(U('res'),GW,GH);cg.uniform1f(U('f'),f);cg.uniform1f(U('ang'),doorAng);
- cg.uniform3f(U('Lp'),light.x*GW,light.y*GH,Math.max(GW,GH)*.85);
+ cg.uniform3f(U('Lp'),light.x*GW,light.y*GH,Math.max(GW,GH)*.85);cardC.style.opacity=doorAng>1.35?Math.max(0,1-(doorAng-1.35)/.37):1;
  for(const s of [0,1]){cg.uniform1f(U('side'),s);cg.drawArrays(cg.TRIANGLES,0,cBuf.n)}}
 
 /* ---------- cloth simulation (one panel, mirrored) ---------- */
-const NX=34,NY=42,N=NX*NY;
+const NX=40,NY=54,N=NX*NY;
 let P=new Float32Array(N*3),O=new Float32Array(N*3),R0=[],cons=[],pinX=new Float32Array(NX),pinZ=new Float32Array(NX),openK=0,tieK=0,Lh=0,Lv=0,Apl=0;
 const id=(i,j)=>(j*NX+i);
 const PH0=[];for(let i=0;i<64;i++)PH0.push(.75+.5*Math.abs(Math.sin(i*12.9898)*43758.5453%1));
 const PER=5;
 function zpat(i,A){return i==0?0:A*(.72*PH0[i%64]*Math.sin(2*Math.PI*i/PER+.9*Math.sin(i*.37))+.45*Math.sin(2*Math.PI*i/11.3+1.3))}
 function fitA(dx,L){let lo=0,hi=L*3;for(let it=0;it<28;it++){const A=(lo+hi)/2;let s=0;for(let i=1;i<NX;i++){const dz=zpat(i,A)-zpat(i-1,A);s+=Math.sqrt(dx*dx+dz*dz)}s/=NX-1;if(s>L)hi=A;else lo=A}return (lo+hi)/2}
-function pinsAt(k){const span0=GW*.5+16,span1=GW*.34,span=span0+(span1-span0)*k,dx=span/(NX-1);const a=fitA(dx,Lh);
+function pinsAt(k){const span0=GW*.5+16,span1=GW*(GW<640?.27:.38),span=span0+(span1-span0)*k,dx=span/(NX-1);const a=fitA(dx,Lh);
  for(let i=0;i<NX;i++){pinX[i]=-8+dx*i;pinZ[i]=zpat(i,a)}return a}
 function initCloth(k){
- const span0=GW*.5+16,dx0=span0/(NX-1);Lh=dx0*1.38;Lv=(GH*1.02)/(NY-1);
+ const span0=GW*.5+16,dx0=span0/(NX-1);Lh=dx0*1.38;Lv=(GH*1.16)/(NY-1);
  Apl=pinsAt(k);cons=[];
  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const p=id(i,j)*3;P[p]=pinX[i];P[p+1]=j*Lv-4;P[p+2]=pinZ[i]*(1-.35*j/NY);O[p]=P[p];O[p+1]=P[p+1];O[p+2]=P[p+2]}
  const add=(a,b,st)=>{const pa=a*3,pb=b*3;cons.push(a,b,Math.hypot(P[pa]-P[pb],P[pa+1]-P[pb+1],P[pa+2]-P[pb+2]),st)};
@@ -371,7 +374,7 @@ function initCloth(k){
  P.set(save);O.set(save);Apl=pinsAt(k);cons=new Float32Array(cons);
 }
 function stepCloth(dt){
- const g=GH*1.1*dt*dt,damp=.955,floor=GH*1.035,tj=Math.round(.46*(NY-1)),tx0=GW*.02,tx1=GW*.115,ty=GH*.46;
+ const g=GH*1.1*dt*dt,damp=.95,floor=GH*1.25,tj=Math.round(.46/1.16*(NY-1)),tx0=GW*.02,tx1=GW*(GW<640?.085:.115),ty=GH*.46;
  Apl=pinsAt(openK);
  for(let k=0;k<N;k++){const p=k*3;if(k<NX)continue;const vx=(P[p]-O[p])*damp,vy=(P[p+1]-O[p+1])*damp,vz=(P[p+2]-O[p+2])*damp;O[p]=P[p];O[p+1]=P[p+1];O[p+2]=P[p+2];P[p]+=vx;P[p+1]+=vy+g;P[p+2]+=vz}
  for(let it=0;it<6;it++){
@@ -391,11 +394,11 @@ if(clg){
  void main(){vec3 n=normalize(vN);if(n.z<0.)n=-n;vec3 L=normalize(vec3(-.38,-.55,.74));vec3 V=vec3(0.,0.,1.);vec3 H=normalize(L+V);
  float wrap=clamp((dot(n,L)+.42)/1.42,0.,1.);
  vec3 Tt=normalize(vec3(0.,1.,0.)-n*n.y);float th=dot(Tt,H);float st=sqrt(max(0.,1.-th*th));
- float an=pow(st,36.)*.20+pow(st,7.)*.08;float sp=pow(max(dot(n,H),0.),40.)*.10;
+ float an=pow(st,28.)*.16+pow(st,6.)*.09;float sp=pow(max(dot(n,H),0.),30.)*.06;float rim=pow(1.-clamp(n.z,0.,1.),2.5)*.10;
  float det=texture2D(T,vec2(vUv.x*uS,vUv.y)).r;det=mix(1.,det/.88,.12);
  float ao=clamp(.80+vZ*aoK,.55,1.06);
  vec3 alb=vec3(.97,.925,.85);
- vec3 col=alb*(.26+.80*wrap)*ao*det+vec3(1.,.975,.93)*(an+sp)*(.35+.65*wrap)+vec3(.12,.02,.02)*(1.-wrap)*.5;
+ vec3 col=alb*(.30+.74*wrap)*ao*det+vec3(1.,.975,.93)*(an+sp+rim)*(.35+.65*wrap)+vec3(.14,.03,.03)*(1.-wrap)*.55;
  float fall=1.-.10*smoothstep(.0,.035,vUv.y)*0.;col*=1.-.18*(1.-smoothstep(0.,.05,vUv.y));
  gl_FragColor=vec4(col,1.);}`);
  kPos=clg.createBuffer();kNrm=clg.createBuffer();kUv=clg.createBuffer();kIdx=clg.createBuffer();
@@ -432,8 +435,10 @@ function edgePts(m){let pts=[];for(let j=1;j<NY;j++){let x=-1e9;for(let i=NX-8;i
  const r=PR();pts=pts.map(q=>[m?GW-(q[0]-r*.7):q[0]-r*.7,q[1]]);
  const sm=[];for(let i=0;i<pts.length-1;i++){const a=pts[Math.max(0,i-1)],b=pts[i],c=pts[i+1],d=pts[Math.min(pts.length-1,i+2)];for(let s=0;s<6;s++){const t=s/6,t2=t*t,t3=t2*t;sm.push([.5*(2*b[0]+(c[0]-a[0])*t+(2*a[0]-5*b[0]+4*c[0]-d[0])*t2+(3*b[0]-a[0]-3*c[0]+d[0])*t3),.5*(2*b[1]+(c[1]-a[1])*t+(2*a[1]-5*b[1]+4*c[1]-d[1])*t2+(3*b[1]-a[1]-3*c[1]+d[1])*t3)])}}return sm}
 function drawPearls(){if(!GW)return;pc.clearRect(0,0,GW,GH);if(spr<2)return;const r=PR();
+ if(openK>.02){pc.save();pc.globalAlpha=clamp01(openK*2);pc.strokeStyle='#000';pc.lineWidth=Math.max(10,GW*.012);pc.shadowColor='rgba(25,0,3,.55)';pc.shadowBlur=Math.max(22,GW*.03);pc.shadowOffsetX=10000*DPR;pc.lineJoin='round';
+  for(const m of [0,1]){const e=edgePts(m),o=m?-1:1;pc.beginPath();e.forEach(([x,y],i)=>{const X=x+o*(GW*.012)-10000;i?pc.lineTo(X,y+8):pc.moveTo(X,y+8)});pc.stroke()}pc.restore()}
  for(const m of [0,1])strand(edgePts(m),r);
- if(tieK>.02){pc.globalAlpha=clamp01(tieK*1.4);const tj=Math.round(.46*(NY-1));
+ if(tieK>.02){pc.globalAlpha=clamp01(tieK*1.4);const tj=Math.round(.46/1.16*(NY-1));
   for(const m of [0,1]){let gx=-1e9;for(let i=0;i<NX;i++)gx=Math.max(gx,P[id(i,tj)*3]);const gy=P[id(NX-1,tj)*3+1],u=r*2.4,X=x=>m?GW-x:x;
    const loop=[];for(let s=0;s<=60;s++){const t=s/60;loop.push([X((gx+u*.6)*Math.sin(t*Math.PI)),gy-1.4*u+2.8*u*t+.4*u*Math.sin(t*Math.PI)])}strand(loop,r*.9);
    const s1=[],s2=[];for(let s=0;s<=30;s++){const t=s/30;s1.push([X(gx+.4*u+.35*u*Math.sin(t*2)),gy+.5*u+t*5.4*u]);s2.push([X(gx-.3*u-.3*u*Math.sin(t*2)),gy+.5*u+t*3.6*u])}
@@ -462,13 +467,13 @@ document.getElementById('envBtn').onclick=()=>{gate.classList.add('s0');
  const mark=(k,t,tt,f)=>{if(t>=tt&&!fl[k]){fl[k]=1;f()}};
  const step=now0=>{const now=now0;if(T0===null){T0=now;last=now}const t=(now-T0)/1000;
   mark('s1',t,.3,()=>gate.classList.add('s1'));
-  doorAng=eio(clamp01((t-.35)/1.7))*1.92;
-  mark('s2',t,2.05,()=>{gate.classList.add('s2');idleRun=false});
-  if(t>2.0){simState=1;openK=eio(clamp01((t-2.1)/2.8));tieK=eo(clamp01((t-3.0)/1.3))}
-  mark('s3',t,3.5,()=>{gate.classList.add('s3');burst(innerWidth/2,innerHeight*.45,50)});
+  doorAng=(1-Math.cos(Math.PI*clamp01((t-.35)/2.5)))/2*1.72;
+  mark('s2',t,2.9,()=>{gate.classList.add('s2');idleRun=false});
+  if(t>2.4){simState=1;openK=eio(clamp01((t-2.6)/3.8));tieK=eio(clamp01((t-3.6)/2.2))}
+  mark('s3',t,4.6,()=>{gate.classList.add('s3');burst(innerWidth/2,innerHeight*.45,50)});
   acc+=Math.min(.05,(now-last)/1000);last=now;let n=0;while(acc>=1/60&&n<4){stepCloth(1/60);acc-=1/60;n++}
   drawCloth();
-  if(t<9)requestAnimationFrame(step)};
+  if(t<12)requestAnimationFrame(step)};
  requestAnimationFrame(step);
 };
 document.getElementById('enter').onclick=()=>{gate.classList.add('done');document.body.classList.add('ready');ambient=innerWidth<700?22:40;burst(innerWidth/2,innerHeight/2,60)};
