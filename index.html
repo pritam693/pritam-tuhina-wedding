@@ -45,14 +45,15 @@ img{display:block;max-width:100%}
 #gate.s2 .doors{opacity:0;pointer-events:none}
 #cv3{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;visibility:hidden}
 #gate.s1 #cv3{visibility:visible}
-#pearls{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+#pcv,#tcv{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .valimg{position:absolute;left:0;right:0;top:0;height:min(44vw,24vh);z-index:4;pointer-events:none;background:url(img/valance.png) center top/auto 100% repeat-x;transform:translateY(-110%);transition:transform 1.2s cubic-bezier(.3,1.2,.5,1)}
 #gate.s1 .valimg{transform:none}
 .ties{opacity:0;transition:opacity .9s}
 #gate.s4 .ties{opacity:1}
-.stage .nm{font:clamp(58px,12vw,112px)/1.05 'Great Vibes',cursive}
+.stage .nm{font:clamp(44px,min(12vw,10.5vh),112px)/1.05 'Great Vibes',cursive}
 .stage .nm i{font:clamp(30px,5vw,48px)/1 'Great Vibes',cursive}
-.stage .ttl{font:clamp(20px,3vw,26px)/1.2 Italiana,serif;letter-spacing:.04em}
+.stage .ttl{font:clamp(18px,min(3vw,3.4vh),26px)/1.2 Italiana,serif;letter-spacing:.04em}
+@media(max-height:520px){.stage{padding:18vh 20% 3vh}.stage .ht,.stage .rule{display:none}.stage .nm i{display:inline;margin:0 .15em}.stage .btn{margin-top:10px}}
 .stage .rule{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:12px 0 8px}
 .stage .rule::before,.stage .rule::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,#f0a91b00,#f0a91b)}
 .stage .rule::after{transform:scaleX(-1)}
@@ -77,7 +78,8 @@ img{display:block;max-width:100%}
   </div>
   <div class="doors"><div class="door"></div><div class="door r"></div></div>
   <canvas id="cv3" aria-hidden="true"></canvas>
-  <svg id="pearls" aria-hidden="true"></svg>
+  <canvas id="pcv" aria-hidden="true"></canvas>
+  <canvas id="tcv" class="ties" aria-hidden="true"></canvas>
   <div class="valimg"></div>
   <button class="seal" id="envBtn" aria-label="Tap to open the invitation">
     <svg viewBox="-20 0 240 240"><path d="M178.0 120.0 Q190.1 135.8 174.8 147.6 Q182.8 166.1 165.6 173.0 Q168.8 192.7 151.1 194.1 Q149.2 213.4 132.4 209.1 Q125.6 226.5 111.1 217.0 Q100.0 231.0 88.9 217.0 Q74.4 226.5 67.6 209.1 Q50.8 213.4 48.9 194.1 Q31.2 192.7 34.4 173.0 Q17.2 166.1 25.2 147.6 Q9.9 135.8 22.0 120.0 Q9.9 104.2 25.2 92.4 Q17.2 73.9 34.4 67.0 Q31.2 47.3 48.9 45.9 Q50.8 26.6 67.6 30.9 Q74.4 13.5 88.9 23.0 Q100.0 9.0 111.1 23.0 Q125.6 13.5 132.4 30.9 Q149.2 26.6 151.1 45.9 Q168.8 47.3 165.6 67.0 Q182.8 73.9 174.8 92.4 Q190.1 104.2 178.0 120.0Z" fill="#fff6e8" stroke="#c9971f" stroke-width="3"/><path d="M178.0 120.0 Q190.1 135.8 174.8 147.6 Q182.8 166.1 165.6 173.0 Q168.8 192.7 151.1 194.1 Q149.2 213.4 132.4 209.1 Q125.6 226.5 111.1 217.0 Q100.0 231.0 88.9 217.0 Q74.4 226.5 67.6 209.1 Q50.8 213.4 48.9 194.1 Q31.2 192.7 34.4 173.0 Q17.2 166.1 25.2 147.6 Q9.9 135.8 22.0 120.0 Q9.9 104.2 25.2 92.4 Q17.2 73.9 34.4 67.0 Q31.2 47.3 48.9 45.9 Q50.8 26.6 67.6 30.9 Q74.4 13.5 88.9 23.0 Q100.0 9.0 111.1 23.0 Q125.6 13.5 132.4 30.9 Q149.2 26.6 151.1 45.9 Q168.8 47.3 165.6 67.0 Q182.8 73.9 174.8 92.4 Q190.1 104.2 178.0 120.0Z" fill="none" stroke="#e6c27a" stroke-width="1.5" transform="translate(100 120) scale(.86) translate(-100 -120)"/>
@@ -94,7 +96,8 @@ img{display:block;max-width:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero>*{position:relative}
 .hero .bn{font-size:clamp(22px,3vw,30px);color:var(--gold)}
-.hero h1{font-size:clamp(60px,11vw,132px);margin:14px 0 6px}
+.hero h1{font-size:clamp(46px,min(11vw,17vh),132px);margin:14px 0 6px}
+@media(max-height:520px){.hero{padding-top:28px;padding-bottom:28px}.hero h1{margin:6px 0 2px}.when{margin:10px 0 16px}}
 .hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg)}
 body.ready .hero h1 span{animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -104,14 +107,14 @@ body.ready .hero h1 span{animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--gold);color:var(--deep);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0004}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.arch{justify-self:center;width:min(420px,100%);aspect-ratio:3/4.2;border-radius:999px 999px 24px 24px;overflow:hidden;border:6px solid var(--gold);box-shadow:0 0 0 12px #ffffff14,0 40px 80px #0006;animation:float 6s ease-in-out infinite}
+.arch{justify-self:center;width:min(420px,100%,calc((100svh - 90px)*.71));aspect-ratio:3/4.2;border-radius:999px 999px 24px 24px;overflow:hidden;border:6px solid var(--gold);box-shadow:0 0 0 12px #ffffff14,0 40px 80px #0006;animation:float 6s ease-in-out infinite}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.15);transition:transform 2.5s ease}
 body.ready .arch img{transform:scale(1)}
 @keyframes float{50%{transform:translateY(-14px)}}
 .scrollcue{position:absolute;bottom:22px;left:50%;width:26px;height:42px;margin-left:-13px;border:2px solid #fff8;border-radius:20px}
 .scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:var(--gold);border-radius:2px;animation:cue 1.6s infinite}
 @keyframes cue{to{transform:translateY(14px);opacity:0}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding-top:40px;padding-bottom:80px;gap:28px}.arch{width:min(300px,78vw);order:-1}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding-top:40px;padding-bottom:80px;gap:28px}.arch{width:max(170px,min(290px,70vw,calc((100svh - 330px)*.71)));order:-1}}
 </style>
 <header class="hero" id="top">
   <div>
@@ -321,7 +324,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('input,select,te
 document.getElementById('shower').onclick=()=>{for(let i=0;i<70;i++)petals.push(mk(Math.random()*W,-Math.random()*H*.6,false))};
 
 /* curtains (WebGL silk) */
-const cv3=document.getElementById('cv3'),pl=document.getElementById('pearls');
+const cv3=document.getElementById('cv3');
 const gl=cv3.getContext('webgl',{antialias:true,alpha:true});
 const NC=56,NR=72,VT=.46,SEAM=.505;
 const OPEN=[[0,.37],[.16,.32],[.46,.105],[.72,.13],[1,.23]];
@@ -350,19 +353,19 @@ if(gl){
  im.src='img/curtain.jpg';
 }
 let PW=0,PH=0;
-function size3(){const d=Math.min(2,devicePixelRatio||1);PW=innerWidth;PH=innerHeight;cv3.width=PW*d;cv3.height=PH*d;pl.setAttribute('viewBox',`0 0 ${PW} ${PH}`);uS=Math.max(1,Math.round(PW*SEAM/240));buildTies();draw3()}
-const PR=()=>Math.max(3.4,Math.min(6,PW/105));
-const pearlSVG=(x,y,r)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="url(#pg)"/>`;
-function along(fx,fy,t0,t1,r){let out='',pts=[];for(let i=0;i<=300;i++){const t=t0+(t1-t0)*i/300;pts.push([fx(t),fy(t)])}let acc=0,next=0;for(let i=0;i<pts.length;i++){if(i)acc+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(acc>=next){out+=pearlSVG(pts[i][0],pts[i][1],r);next+=r*2.08}}return out}
-let tiesHTML='';
-function buildTies(){const r=PR(),gx=crv(VT)*PW,gy=VT*PH,u=r*2.4;let h='';
+const pcv=document.getElementById('pcv'),tcv=document.getElementById('tcv'),pc=pcv.getContext('2d'),tc=tcv.getContext('2d');
+const PS=new Image(),GS=new Image();let spr=0;PS.onload=GS.onload=()=>{if(++spr==2){buildTies();draw3()}};PS.src='img/pearl.png';GS.src='img/gold.png';
+function size3(){const d=Math.min(2,devicePixelRatio||1);PW=innerWidth;PH=innerHeight;for(const c of [cv3,pcv,tcv]){c.width=PW*d;c.height=PH*d}pc.setTransform(d,0,0,d,0,0);tc.setTransform(d,0,0,d,0,0);uS=Math.max(1,Math.round(PW*SEAM/240));buildTies();draw3()}
+const PR=()=>Math.max(3.2,Math.min(7,Math.min(PW,PH)/88));
+const dot=(c,img,x,y,r)=>{if(spr<2)return;const k=r/44;c.drawImage(img,x-58*k,y-56*k,128*k,128*k)};
+function along(c,fx,fy,t0,t1,r){let px=fx(t0),py=fy(t0),acc=0,next=0;for(let i=0;i<=400;i++){const t=t0+(t1-t0)*i/400,x=fx(t),y=fy(t);acc+=Math.hypot(x-px,y-py);px=x;py=y;if(acc>=next){dot(c,PS,x,y,r);next+=r*2.05}}}
+function buildTies(){tc.clearRect(0,0,PW,PH);if(spr<2||!PW)return;const r=PR(),gx=crv(VT)*PW,gy=VT*PH,u=r*2.4;
  for(const m of [1,-1]){const X=x=>m>0?x:PW-x;
-  h+=along(t=>X((gx+u)*Math.sin(t*Math.PI)*1.0),t=>gy-1.6*u+3.4*u*t+ .5*u*Math.sin(t*Math.PI),0,1,r*.9);
-  h+=along(t=>X(gx+.9*u+.4*u*Math.sin(t*2)),t=>gy+.8*u+t*5.5*u,0,1,r*.85)+`<circle cx="${X(gx+.9*u+.4*u*Math.sin(2))}" cy="${gy+.8*u+5.5*u+r*1.6}" r="${r*1.3}" fill="url(#gg)"/>`;
-  h+=along(t=>X(gx+.2*u-.3*u*Math.sin(t*2)),t=>gy+.8*u+t*3.6*u,0,1,r*.85)+`<circle cx="${X(gx+.2*u-.3*u*Math.sin(2))}" cy="${gy+.8*u+3.6*u+r*1.5}" r="${r*1.15}" fill="url(#gg)"/>`;
-  h+=`<circle cx="${X(gx+.6*u)}" cy="${gy+.6*u}" r="${r*1.9}" fill="url(#gg)"/>`}
- tiesHTML=`<g class="ties">${h}</g>`}
-const DEFS=`<defs><radialGradient id="pg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f7f0e4"/><stop offset="1" stop-color="#bfa47c"/></radialGradient><radialGradient id="gg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#f0a91b"/><stop offset="1" stop-color="#8a5206"/></radialGradient></defs>`;
+  along(tc,t=>X((gx+u)*Math.sin(t*Math.PI)),t=>gy-1.6*u+3.4*u*t+.5*u*Math.sin(t*Math.PI),0,1,r*.9);
+  const s1x=t=>X(gx+.9*u+.4*u*Math.sin(t*2)),s2x=t=>X(gx+.2*u-.3*u*Math.sin(t*2));
+  along(tc,s1x,t=>gy+.8*u+t*5.5*u,0,1,r*.85);dot(tc,GS,s1x(1),gy+6.3*u+r*1.5,r*1.3);
+  along(tc,s2x,t=>gy+.8*u+t*3.6*u,0,1,r*.85);dot(tc,GS,s2x(1),gy+4.4*u+r*1.4,r*1.15);
+  dot(tc,GS,X(gx+.6*u),gy+.6*u,r*1.9)}}
 function draw3(){
  if(!gl||!PW)return;
  const pos=[],cc=[];
@@ -373,9 +376,8 @@ function draw3(){
   at(vb,'p',pos,2);at(uvb,'uv',null,2);at(cb,'c',cc,1);
   gl.uniform1f(gl.getUniformLocation(prog,'uS'),uS);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0)}
- const r=PR();let h='';
- if(p1>0)for(const s of [0,1]){h+=along(v=>{const x=edges(v)[1]*PW-r*.9;return s?PW-x:x},v=>v*PH,.02,1,r)}
- pl.innerHTML=DEFS+h+tiesHTML;
+ pc.clearRect(0,0,PW,PH);
+ if(p1>0){const r=PR();for(const sd of [0,1])along(pc,v=>{const x=edges(v)[1]*PW-r*.9;return sd?PW-x:x},v=>v*PH,.02,1,r)}
 }
 size3();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size3,150)});
