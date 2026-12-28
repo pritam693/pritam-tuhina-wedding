@@ -117,7 +117,7 @@ export class Curtain {
         if (a >= NX * 3) { P[a] += dx; P[a + 1] += dy; P[a + 2] += dz; }
         if (b >= NX * 3) { P[b] -= dx; P[b + 1] -= dy; P[b + 2] -= dz; }
       }
-      if (this.tieK > 0) for (let i = 0; i < NX; i++) { const p = id(i, tj) * 3, tx = tx0 + ((tx1 - tx0) * i) / (NX - 1); P[p] += (tx - P[p]) * this.tieK * 0.35; P[p + 1] += (ty - P[p + 1]) * this.tieK * 0.35; P[p + 2] *= 1 - this.tieK * 0.08; }
+      if (this.tieK > 0) for (let i = 0; i < NX; i++) { const p = id(i, tj) * 3, tx = tx0 + ((tx1 - tx0) * i) / (NX - 1); P[p] += (tx - P[p]) * this.tieK * 0.22; P[p + 1] += (ty - P[p + 1]) * this.tieK * 0.22; P[p + 2] *= 1 - this.tieK * 0.08; }
       const hb = (NY - 1) * NX, flare = Math.min(0.22, (0.22 * 390) / Math.max(390, W) + 0.1);
       for (let i = 0; i < NX; i++) { const p = (hb + i) * 3, c = -8 + ((W * 0.5 + 22) * i) / (NX - 1), o = -8 + (W * flare * i) / (NX - 1), tx = c + (o - c) * this.openK; P[p] += (tx - P[p]) * 0.025; }
       for (let k = NX; k < N; k++) { const p = k * 3; if (P[p + 1] > floor) { P[p + 1] = floor; O[p] = P[p] * 0.6 + O[p] * 0.4; } if (P[p] < -12) P[p] = -12; if (P[p + 2] > 90) P[p + 2] = 90; if (P[p + 2] < -90) P[p + 2] = -90; }

@@ -33,10 +33,14 @@ export class Pearls {
     const { ctx, W, H } = this; ctx.clearRect(0, 0, W, H);
     if (this.loaded < 2 || !W) return;
     const r = this.r;
-    if (c.openK > 0.02) {   // soft shadow the fabric casts on the backdrop
-      ctx.save(); ctx.globalAlpha = clamp01(c.openK * 2); ctx.strokeStyle = '#000'; ctx.lineWidth = Math.max(10, W * 0.012);
-      ctx.shadowColor = 'rgba(25,0,3,.55)'; ctx.shadowBlur = Math.max(22, W * 0.03); ctx.shadowOffsetX = 10000 * this.dpr; ctx.lineJoin = 'round';
-      for (const m of [0, 1] as const) { const e = c.edge(m, r * 0.7), o = m ? -1 : 1; ctx.beginPath(); e.forEach(([x, y], i) => { const X = x + o * W * 0.012 - 10000; if (i) ctx.lineTo(X, y + 8); else ctx.moveTo(X, y + 8); }); ctx.stroke(); }
+    if (c.openK > 0.02) {   // soft shadow the fabric casts on the backdrop: layered strokes, no blur filter (fast on Safari)
+      const edges = ([0, 1] as const).map(m => c.edge(m, r * 0.7));
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      const base = Math.max(10, W * 0.014), a0 = clamp01(c.openK * 2);
+      for (const [wk, al] of [[3.4, 0.05], [2.5, 0.06], [1.7, 0.08], [1, 0.1]] as const) {
+        ctx.strokeStyle = `rgba(25,0,3,${al * a0})`; ctx.lineWidth = base * wk;
+        edges.forEach((e, m) => { const o = m ? -1 : 1; ctx.beginPath(); e.forEach(([x, y], i) => { const X = x + o * base * 1.6; if (i) ctx.lineTo(X, y + 8); else ctx.moveTo(X, y + 8); }); ctx.stroke(); });
+      }
       ctx.restore();
     }
     for (const m of [0, 1] as const) this.strand(c.edge(m, r * 0.7), r);

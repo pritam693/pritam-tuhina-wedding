@@ -14,10 +14,12 @@ export type Layout = { x: number; y: number; w: number; h: number };
 /** All timings in seconds after the tap. */
 const T = {
   pressEnd: 0.3,
-  topFlap: [0.25, 1.35], bottomFlap: [0.6, 1.3],
-  zoom: [1.75, 1.25], fade: [1.95, 1.0], cardGone: 3.0,
-  part: [3.2, 3.8], tie: [4.2, 2.2], stage: 5.3, end: 13,
+  topFlap: [0.25, 1.3], bottomFlap: [0.55, 1.25], sideFlaps: [1.0, 1.25],
+  zoom: [2.15, 1.25], fade: [2.35, 1.0], cardGone: 3.4,
+  partStart: 3.5,
 };
+/** Curtain timings run on the physics clock, so a slow frame slows the fabric instead of making it jump. */
+const C = { part: [0, 4.4], tie: [1.2, 2.8], stage: 2.2, end: 10 };
 
 export class OpeningScene {
   private env: Envelope; private cur: Curtain; private pearls: Pearls;
@@ -73,7 +75,7 @@ export class OpeningScene {
       this.idle = false; this.cur.openK = 1; this.cur.tieK = 1;
       this.on.phase('cardGone'); this.resize(); this.on.phase('stage'); return;
     }
-    const fired = new Set<string>(); let t0: number | null = null, last = 0, acc = 0;
+    const fired = new Set<string>(); let t0: number | null = null, last = 0, acc = 0, simT = 0;
     const once = (k: Phase, t: number, at: number) => { if (t >= at && !fired.has(k)) { fired.add(k); if (k === 'cardGone') this.idle = false; this.on.phase(k); } };
     const span = (t: number, [a, d]: number[]) => clamp01((t - a) / d);
     const step = (now0: number) => {
@@ -84,15 +86,23 @@ export class OpeningScene {
       st.press = Math.sin(Math.PI * clamp01(t / T.pressEnd));
       st.top = easeSine(span(t, T.topFlap)) * Math.PI * 0.97;
       st.bottom = easeSine(span(t, T.bottomFlap)) * Math.PI * 0.95;
+      st.sides = easeSine(span(t, T.sideFlaps)) * Math.PI * 0.93;
       st.zoom = 1 + 1.6 * easeInOut(span(t, T.zoom));
       st.fade = easeInOut(span(t, T.fade));
       once('cardGone', t, T.cardGone);
-      this.cur.openK = easeInOut(span(t, T.part));
-      this.cur.tieK = easeInOut(span(t, T.tie));
-      once('stage', t, T.stage);
-      if (t > T.part[0] - 0.2) { acc += Math.min(0.05, (now - last) / 1000); let n = 0; while (acc >= 1 / 60 && n < 4) { this.cur.step(1 / 60); acc -= 1 / 60; n++; } this.cur.draw(); this.pearls.draw(this.cur); }
+      if (t > T.partStart) {
+        acc += Math.min(0.05, (now - last) / 1000); let n = 0;
+        while (acc >= 1 / 60 && n < 3) {
+          simT += 1 / 60; acc -= 1 / 60; n++;
+          this.cur.openK = easeInOut(span(simT, C.part));
+          this.cur.tieK = easeInOut(span(simT, C.tie));
+          this.cur.step(1 / 60);
+        }
+        if (n) { this.cur.draw(); this.pearls.draw(this.cur); }
+        once('stage', simT, C.stage);
+      }
       last = now;
-      if (t < T.end) requestAnimationFrame(step);
+      if (simT < C.end) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
