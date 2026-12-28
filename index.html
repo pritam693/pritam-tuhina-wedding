@@ -354,11 +354,12 @@ if(gl){
 }
 let PW=0,PH=0;
 const pcv=document.getElementById('pcv'),tcv=document.getElementById('tcv'),pc=pcv.getContext('2d'),tc=tcv.getContext('2d');
-const PS=new Image(),GS=new Image();let spr=0;PS.onload=GS.onload=()=>{if(++spr==2){buildTies();draw3()}};PS.src='img/pearl.png';GS.src='img/gold.png';
-function size3(){const d=Math.min(2,devicePixelRatio||1);PW=innerWidth;PH=innerHeight;for(const c of [cv3,pcv,tcv]){c.width=PW*d;c.height=PH*d}pc.setTransform(d,0,0,d,0,0);tc.setTransform(d,0,0,d,0,0);uS=Math.max(1,Math.round(PW*SEAM/240));buildTies();draw3()}
+const PS=new Image(),GS=new Image();let spr=0;PS.onload=GS.onload=()=>{if(++spr==2){buildTies();draw3()}};PS.src='img/pearls.png';GS.src='img/gold.png';
+function size3(){const d=Math.min(2,devicePixelRatio||1),gr=document.getElementById('gate').getBoundingClientRect();PW=gr.width||innerWidth;PH=gr.height||innerHeight;for(const c of [cv3,pcv,tcv]){c.width=PW*d;c.height=PH*d}pc.setTransform(d,0,0,d,0,0);tc.setTransform(d,0,0,d,0,0);uS=Math.max(1,Math.round(PW*SEAM/240));buildTies();draw3()}
 const PR=()=>Math.max(3.2,Math.min(7,Math.min(PW,PH)/88));
-const dot=(c,img,x,y,r)=>{if(spr<2)return;const k=r/44;c.drawImage(img,x-58*k,y-56*k,128*k,128*k)};
-function along(c,fx,fy,t0,t1,r){let px=fx(t0),py=fy(t0),acc=0,next=0;for(let i=0;i<=400;i++){const t=t0+(t1-t0)*i/400,x=fx(t),y=fy(t);acc+=Math.hypot(x-px,y-py);px=x;py=y;if(acc>=next){dot(c,PS,x,y,r);next+=r*2.05}}}
+const dot=(c,img,x,y,r,n=0)=>{if(spr<2)return;const k=r/44;if(img===PS)c.drawImage(img,((n*7+3)%6)*128,0,128,128,x-58*k,y-56*k,128*k,128*k);else c.drawImage(img,x-58*k,y-56*k,128*k,128*k)};
+const JIT=[1,.95,1.03,.98,1.05,.97,1.01];
+function along(c,fx,fy,t0,t1,r){let px=fx(t0),py=fy(t0),acc=0,next=0,n=0,pr=r;for(let i=0;i<=600;i++){const t=t0+(t1-t0)*i/600,x=fx(t),y=fy(t);acc+=Math.hypot(x-px,y-py);px=x;py=y;if(acc>=next){const rr=r*JIT[n%7];dot(c,PS,x,y,rr,n);next+=pr+rr+r*.04;pr=rr;n++}}}
 function buildTies(){tc.clearRect(0,0,PW,PH);if(spr<2||!PW)return;const r=PR(),gx=crv(VT)*PW,gy=VT*PH,u=r*2.4;
  for(const m of [1,-1]){const X=x=>m>0?x:PW-x;
   along(tc,t=>X((gx+u)*Math.sin(t*Math.PI)),t=>gy-1.6*u+3.4*u*t+.5*u*Math.sin(t*Math.PI),0,1,r*.9);
@@ -380,7 +381,7 @@ function draw3(){
  if(p1>0){const r=PR();for(const sd of [0,1])along(pc,v=>{const x=edges(v)[1]*PW-r*.9;return sd?PW-x:x},v=>v*PH,.02,1,r)}
 }
 size3();
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size3,150)});
+let rt;const gateRO=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(size3,120)});gateRO.observe(document.getElementById('gate'));
 
 /* gate */
 const gate=document.getElementById('gate');
