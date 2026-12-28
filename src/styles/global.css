@@ -1,6 +1,6 @@
 :root{
   color-scheme:light;
-  --red:#a3101c;--deep:#5e0710;--ivory:#fff8ef;--gold:#f0a91b;--ink:#2a0a0d;--soft:#f6e3d3;
+  --red:#7a1622;--wine:#5a0d17;--deep:#3a060c;--ivory:#fbf4ea;--gold:#e4a72a;--gold2:#f3cf7a;--ink:#2a0a0d;--soft:#f3e7d8;
   --serif:Italiana,serif;--script:'Great Vibes',cursive;--sans:Manrope,system-ui,sans-serif;--bn:'Noto Serif Bengali',serif;
 }
 *{box-sizing:border-box;min-width:0}
@@ -12,7 +12,7 @@ img{display:block;max-width:100%}
 button{font:inherit}
 .bn{font-family:var(--bn)}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--gold);color:var(--deep);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--deep);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0004}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}

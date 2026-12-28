@@ -3,6 +3,7 @@ import s from './Rsvp.module.css';
 import { couple, rsvp } from '../content';
 import { Reveal } from './Reveal';
 import { burst } from '../lib/petals';
+import { velvet } from '../lib/velvet';
 type Sent = { name: string; attending: boolean; link: string };
 export function Rsvp() {
   const [sent, setSent] = useState<Sent | null>(null);
@@ -15,7 +16,7 @@ export function Rsvp() {
     const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 40, 70);
   };
   return (
-    <section className={s.rsvp} id="rsvp">
+    <section className={s.rsvp} id="rsvp" style={velvet(0.35)}>
       <div className={`wrap ${s.grid}`}>
         <Reveal className={s.side}><img src={rsvp.photo} alt={rsvp.alt} loading="lazy" /></Reveal>
         <Reveal>

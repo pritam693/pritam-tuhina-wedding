@@ -1,5 +1,5 @@
-.rsvp{background:var(--red);color:var(--ivory);padding:90px 0;position:relative;overflow:hidden}
-.rsvp h2{color:var(--ivory)}
+.rsvp{background-color:var(--red);color:var(--ivory);padding:90px 0;position:relative;overflow:hidden}
+.rsvp h2{color:var(--gold2)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px;align-items:center}
 .side img{border-radius:24px;border:5px solid var(--gold);transform:rotate(-3deg);box-shadow:0 30px 60px #0005;aspect-ratio:3/4;object-fit:cover;width:min(360px,100%)}
 .form{display:grid;gap:16px;margin-top:22px}

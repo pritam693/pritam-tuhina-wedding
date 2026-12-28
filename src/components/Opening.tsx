@@ -36,7 +36,7 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
           <div className={s.rule}>❦</div>
           <div className={s.names}>{couple.partner1}<i>&amp;</i>{couple.partner2}</div>
           <div className={`bn ${s.bless}`}>{couple.blessingBn}</div>
-          <div className={s.date}>{wedding.dateLabel} · {wedding.place}</div>
+          <div className={s.date}>{wedding.dateLabel}<br />{wedding.venue} · {wedding.place}</div>
           <button className={`btn ${s.enter}`} onClick={enter} tabIndex={has('stage') ? 0 : -1}>Open invitation</button>
         </div>
       </div>

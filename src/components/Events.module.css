@@ -1,12 +1,17 @@
-.events{background:var(--soft);padding:90px 0}
-.events h2{text-align:center;margin-bottom:40px}
+.events{background-color:var(--wine);padding:90px 0}
+.events h2{text-align:center;margin-bottom:40px;color:var(--gold2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px}
-.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px #5e071018;transition:transform .4s}
+.card{background:var(--ivory);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px #0008;border:1px solid #e4a72a55;transition:transform .4s}
 .card:hover{transform:translateY(-6px)}
 .ph{height:240px;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform 1.2s}
 .card:hover .ph img{transform:scale(1.08)}
 .tx{padding:26px 28px 30px}
 .tx h3{font-size:34px;color:var(--red);margin:0 0 6px}
-.when{font-weight:700;color:var(--deep)}
+.when{font-weight:700;color:var(--wine);margin:0 0 10px}
+.venue{margin:0;font:26px/1.15 var(--serif);color:var(--ink)}
+.venueBn{margin:2px 0 0;color:#8a5a14;font-size:15px}
+.area{margin:2px 0 12px;font-size:15px;color:#5b4040}
+.map{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--red);text-decoration:none}
+.map:hover{background:var(--red);color:#fff!important}
 .tx a{color:var(--red);font-weight:700}

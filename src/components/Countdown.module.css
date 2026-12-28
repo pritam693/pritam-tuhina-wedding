@@ -1,7 +1,7 @@
-.count{background:var(--deep);color:var(--ivory);padding:70px 0;text-align:center}
+.count{background:linear-gradient(var(--deep),#2a0409);color:var(--ivory);padding:70px 0;text-align:center}
 .lead{margin:0 0 24px;color:#ffd99a}
 .row{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);flex-wrap:wrap}
-.cell{width:clamp(72px,18vw,140px);padding:18px 0;border:1px solid #ffffff2a;border-radius:18px;background:#ffffff0a}
-.num{display:block;font:clamp(40px,8vw,72px)/1 var(--serif);color:var(--gold);animation:tick .5s}
+.cell{width:clamp(72px,18vw,140px);padding:18px 0;border:1px solid #e4a72a55;border-radius:18px;background:#ffffff08;box-shadow:inset 0 0 24px #e4a72a12}
+.num{display:block;font:clamp(40px,8vw,72px)/1 var(--serif);color:var(--gold2);animation:tick .5s}
 @keyframes tick{from{transform:translateY(-10px);opacity:.2}}
 .lab{font-size:14px;opacity:.8}

@@ -14,27 +14,35 @@ export const wedding = {
   /** Local date & time used by the countdown (months are 0-based: 3 = April). */
   date: new Date(2027, 3, 25, 18, 0, 0),
   dateLabel: 'Sunday, 25 April 2027',
+  venue: 'Khushali@29',
+  venueBn: 'খুশালী@২৯',
   place: 'Dum Dum, Kolkata',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dum+Dum+Kolkata',
+  mapsUrl: 'https://maps.app.goo.gl/PmCJk7Dv7UfZ9E538?g_st=ic',
 };
 
-export type EventInfo = { title: string; when: string; text: string; photo: string; alt: string; mapsUrl: string };
+export type EventInfo = { title: string; when: string; venue: string; venueBn: string; area: string; text: string; photo: string; alt: string; mapsUrl: string };
 export const events: EventInfo[] = [
   {
     title: 'Wedding ceremony',
     when: wedding.dateLabel,
-    text: 'Join us for the vows, the rituals and a joyful evening with family and friends in Dum Dum, Kolkata.',
+    venue: wedding.venue,
+    venueBn: wedding.venueBn,
+    area: wedding.place,
+    text: 'Join us for the vows, the rituals and a joyful evening with family and friends.',
     photo: 'img/p3.jpg',
     alt: 'Pritam and Tuhina looking at each other',
     mapsUrl: wedding.mapsUrl,
   },
   {
     title: 'Reception',
-    when: 'Date and time to be shared soon',
-    text: 'An evening of dinner, music and dancing to celebrate the newlyweds in Dum Dum, Kolkata.',
+    when: 'Sunday, 2 May 2027',
+    venue: 'Prafulla Banquet',
+    venueBn: 'প্রফুল্ল ব্যাংকোয়েট',
+    area: 'B.T. Road, Kolkata',
+    text: 'An evening of dinner, music and dancing to celebrate the newlyweds.',
     photo: 'img/p9.jpg',
     alt: 'Pritam and Tuhina in a garden',
-    mapsUrl: wedding.mapsUrl,
+    mapsUrl: 'https://maps.app.goo.gl/r9sjnmsrHURTRPjA8?g_st=ic',
   },
 ];
 
