@@ -27,8 +27,9 @@ img{display:block;max-width:100%}
 <canvas id="petals"></canvas>
 
 <style>
-#gate{position:fixed;inset:0;z-index:100;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#c4182a,#7a0812 70%,#4a050b);transition:opacity 1s ease,visibility 0s 1s}
+#gate{position:fixed;inset:0;z-index:100;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#0000 35%,#2a0206a8),url(img/velvet_p.jpg) center/cover #5a0710;transition:opacity 1s ease,visibility 0s 1s}
 #gate.done{opacity:0;visibility:hidden}
+@media(orientation:landscape){#gate{background:radial-gradient(ellipse at 50% 45%,#0000 35%,#2a0206a8),url(img/velvet_l.jpg) center/cover #5a0710}}
 .stage{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--ivory);padding:16vh 16% 8vh}
 .stage>*{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s cubic-bezier(.2,.9,.2,1)}
 #gate.s3 .stage>*{opacity:1;transform:none;transition-delay:.6s}
@@ -54,7 +55,7 @@ img{display:block;max-width:100%}
 .seal:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:50%}
 @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.035)}}
 #gate.s0 .seal{animation:none;transform:translate(-50%,-62%) scale(1.15) rotate(-4deg);opacity:0;pointer-events:none}
-.tap{position:absolute;left:0;right:0;bottom:7vh;z-index:6;text-align:center;color:#ffe3b0;font-size:15px;letter-spacing:.04em;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 6px #0008}
+.tap{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:6;width:max-content;max-width:88vw;text-align:center;color:#ffe9c4;font-size:14px;letter-spacing:.03em;padding:8px 16px;border-radius:999px;background:#2a0206b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .4s;pointer-events:none}
 #gate.s0 .tap{opacity:0}
 </style>
 <div id="gate">
@@ -326,18 +327,20 @@ if(cg){
  cP=prog(cg,`attribute vec2 uv;uniform float side,ang,f;uniform vec2 res;varying vec2 vUv;varying vec3 vP;
  void main(){float wd=res.x*.5;float xl=uv.x*wd;float X=xl*cos(ang),Z=xl*sin(ang);float xw=side<.5?X:res.x-X;float y=uv.y*res.y;
  float s=f/(f-Z);vec2 c=res*.5;vec2 sp=c+(vec2(xw,y)-c)*s;vUv=uv;vP=vec3(xw,y,Z);float w=1./s;gl_Position=vec4((sp.x/res.x*2.-1.)*w,(1.-sp.y/res.y*2.)*w,0.,w);}`,
- `precision highp float;uniform sampler2D A,N,F;uniform float side,ang,f;uniform vec2 res;uniform vec3 Lp;varying vec2 vUv;varying vec3 vP;
- void main(){float sx=side<.5?1.:-1.;vec3 Tu=vec3(sx*cos(ang),0.,sin(ang));vec3 Nw=vec3(-sx*sin(ang),0.,cos(ang));vec3 Ty=vec3(0.,1.,0.);
+ `precision highp float;uniform sampler2D A,N,F;uniform float side,ang,f,dAsp;uniform vec2 res;uniform vec3 Lp;varying vec2 vUv;varying vec3 vP;
+ void main(){const float tAsp=.28125;float fu=min(1.,dAsp/tAsp),fv=min(1.,tAsp/dAsp);
+ vec2 tc=vec2(side<.5?.5-(1.-vUv.x)*.5*fu:.5+(1.-vUv.x)*.5*fu,.5+(vUv.y-.5)*fv);
+ vec3 Ti=side<.5?vec3(cos(ang),0.,sin(ang)):vec3(cos(ang),0.,-sin(ang));vec3 Nw=side<.5?vec3(-sin(ang),0.,cos(ang)):vec3(sin(ang),0.,cos(ang));vec3 Ty=vec3(0.,1.,0.);
  vec3 cam=vec3(res*.5,f);vec3 V=normalize(cam-vP);vec3 L=normalize(Lp-vP);
- if(dot(Nw,V)<0.){vec3 n=-Nw;float d=max(dot(n,L),0.);gl_FragColor=vec4(vec3(.96,.92,.85)*(.35+.7*d),1.);return;}
- vec3 tn=texture2D(N,vUv).rgb*2.-1.;vec3 n=normalize(Tu*tn.x+Ty*tn.y+Nw*tn.z);
- vec3 alb=texture2D(A,vUv).rgb;float fm=texture2D(F,vUv).r;vec3 H=normalize(L+V);
+ if(dot(Nw,V)<0.){float d=max(dot(-Nw,L),0.);gl_FragColor=vec4(vec3(.55,.06,.09)*(.35+.7*d),1.);return;}
+ vec3 tn=texture2D(N,tc).rgb*2.-1.;vec3 n=normalize(Ti*tn.x+Ty*tn.y+Nw*tn.z);
+ vec3 alb=texture2D(A,tc).rgb;float fm=texture2D(F,tc).r;vec3 H=normalize(L+V);
  float nl=max(dot(n,L),0.),nh=max(dot(n,H),0.);
- vec3 paper=alb*(.28+.95*nl)+vec3(1.,.9,.85)*pow(nh,24.)*.06;
- vec3 R=reflect(-V,n);float e=smoothstep(-.55,.75,-R.y+.25*R.x);
- vec3 g0=vec3(1.,.76,.33);vec3 foil=g0*(.16+1.05*e)*(.55+.45*nl)+g0*pow(nh,70.)*2.2+vec3(1.,.95,.8)*pow(nh,300.)*1.4;
+ vec3 paper=alb*(.42+.78*nl)+vec3(1.,.85,.8)*pow(nh,20.)*.04;
+ vec3 R=reflect(-V,n);float e=smoothstep(-.6,.8,-R.y+.25*R.x);
+ vec3 foil=alb*(.50+.70*e+.30*nl)+vec3(1.,.82,.45)*pow(nh,55.)*1.5+vec3(1.,.96,.85)*pow(nh,280.)*1.0;
  vec3 col=mix(paper,foil,fm);
- float edge=smoothstep(.0,.012,1.-vUv.x);col*=.82+.18*edge;
+ col*=.80+.20*smoothstep(0.,.01,1.-vUv.x);col*=.86+.14*smoothstep(0.,.02,vUv.x);
  gl_FragColor=vec4(col,1.);}`);
  cBuf=cg.createBuffer();cg.bindBuffer(cg.ARRAY_BUFFER,cBuf);
  const q=[];const NQ=24;for(let i=0;i<NQ;i++){const a=i/NQ,b=(i+1)/NQ;q.push(a,0,b,0,a,1,b,0,b,1,a,1)}
@@ -348,7 +351,7 @@ function drawCard(){if(!cg||!GW||!(tA.ok&&tN.ok&&tF.ok))return;
  cg.viewport(0,0,cardC.width,cardC.height);cg.clearColor(0,0,0,doorAng>0?.5*(1-clamp01(doorAng/1.5)):0);cg.clear(cg.COLOR_BUFFER_BIT);cg.useProgram(cP);
  cg.bindBuffer(cg.ARRAY_BUFFER,cBuf);const l=cg.getAttribLocation(cP,'uv');cg.enableVertexAttribArray(l);cg.vertexAttribPointer(l,2,cg.FLOAT,false,0,0);
  const U=n=>cg.getUniformLocation(cP,n);[[tA,'A'],[tN,'N'],[tF,'F']].forEach(([t,n],i)=>{cg.activeTexture(cg.TEXTURE0+i);cg.bindTexture(cg.TEXTURE_2D,t);cg.uniform1i(U(n),i)});
- const f=1.35*Math.max(GW,GH);cg.uniform2f(U('res'),GW,GH);cg.uniform1f(U('f'),f);cg.uniform1f(U('ang'),doorAng);
+ const f=1.35*Math.max(GW,GH);cg.uniform2f(U('res'),GW,GH);cg.uniform1f(U('dAsp'),GW*.5/GH);cg.uniform1f(U('f'),f);cg.uniform1f(U('ang'),doorAng);
  cg.uniform3f(U('Lp'),light.x*GW,light.y*GH,Math.max(GW,GH)*.85);cardC.style.opacity=doorAng>1.35?Math.max(0,1-(doorAng-1.35)/.37):1;
  for(const s of [0,1]){cg.uniform1f(U('side'),s);cg.drawArrays(cg.TRIANGLES,0,cBuf.n)}}
 
@@ -386,11 +389,11 @@ function stepCloth(dt){
   for(let k=NX;k<N;k++){const p=k*3;if(P[p+1]>floor){P[p+1]=floor;O[p]=P[p]*.6+O[p]*.4}if(P[p]<-12)P[p]=-12;if(P[p+2]>90)P[p+2]=90;if(P[p+2]<-90)P[p+2]=-90}
  }
 }
-const clg=mkGL(clothC);let kP,kPos,kNrm,kUv,kIdx,kN=0,kTex,vPos,vNrm;
+const clg=mkGL(clothC);let kP,kPos,kNrm,kUv,kIdx,kN=0,kTex,kRamp,vPos,vNrm;
 if(clg){
  kP=prog(clg,`attribute vec3 p;attribute vec3 n;attribute vec2 uv;uniform vec2 res;varying vec3 vN;varying vec2 vUv;varying float vZ;
  void main(){vN=n;vUv=uv;vZ=p.z;gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,-p.z/4000.,1.);}`,
- `precision highp float;varying vec3 vN;varying vec2 vUv;varying float vZ;uniform sampler2D T;uniform float uS,aoK;
+ `precision highp float;varying vec3 vN;varying vec2 vUv;varying float vZ;uniform sampler2D T,RP;uniform float uS,aoK;
  void main(){vec3 n=normalize(vN);if(n.z<0.)n=-n;vec3 L=normalize(vec3(-.38,-.55,.74));vec3 V=vec3(0.,0.,1.);vec3 H=normalize(L+V);
  float wrap=clamp((dot(n,L)+.42)/1.42,0.,1.);
  vec3 Tt=normalize(vec3(0.,1.,0.)-n*n.y);float th=dot(Tt,H);float st=sqrt(max(0.,1.-th*th));
@@ -398,7 +401,7 @@ if(clg){
  float det=texture2D(T,vec2(vUv.x*uS,vUv.y)).r;det=mix(1.,det/.88,.12);
  float ao=clamp(.80+vZ*aoK,.55,1.06);
  vec3 alb=vec3(.97,.925,.85);
- vec3 col=alb*(.30+.74*wrap)*ao*det+vec3(1.,.975,.93)*(an+sp+rim)*(.35+.65*wrap)+vec3(.14,.03,.03)*(1.-wrap)*.55;
+ float lum=(.30+.74*wrap)*ao*det;vec3 base=texture2D(RP,vec2(clamp((lum-.22)/.86,0.,1.),.5)).rgb*vec3(1.03,1.,.95);vec3 col=mix(alb*lum,base,.7)+vec3(1.,.975,.93)*(an+sp+rim)*(.35+.65*wrap)+vec3(.14,.03,.03)*(1.-wrap)*.45;
  float fall=1.-.10*smoothstep(.0,.035,vUv.y)*0.;col*=1.-.18*(1.-smoothstep(0.,.05,vUv.y));
  gl_FragColor=vec4(col,1.);}`);
  kPos=clg.createBuffer();kNrm=clg.createBuffer();kUv=clg.createBuffer();kIdx=clg.createBuffer();
@@ -406,7 +409,7 @@ if(clg){
  for(let s=0;s<2;s++){const o=s*N;for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){const a=o+id(i,j);idx.push(a,a+1,a+NX,a+1,a+NX+1,a+NX)}}
  kN=idx.length;clg.bindBuffer(clg.ARRAY_BUFFER,kUv);clg.bufferData(clg.ARRAY_BUFFER,new Float32Array(uv),clg.STATIC_DRAW);
  clg.bindBuffer(clg.ELEMENT_ARRAY_BUFFER,kIdx);clg.bufferData(clg.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),clg.STATIC_DRAW);
- vPos=new Float32Array(N*2*3);vNrm=new Float32Array(N*2*3);kTex=tex(clg,'img/curtain.jpg',1,()=>drawCloth());
+ vPos=new Float32Array(N*2*3);vNrm=new Float32Array(N*2*3);kTex=tex(clg,'img/curtain.jpg',1,()=>drawCloth());kRamp=tex(clg,'img/silk_ramp.png',0,()=>drawCloth());
 }
 function drawCloth(){if(!clg||!GW)return;
  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=id(i,j),p=k*3;
@@ -416,11 +419,11 @@ function drawCloth(){if(!clg||!GW)return;
   vPos[p]=P[p];vPos[p+1]=P[p+1];vPos[p+2]=P[p+2];vNrm[p]=nx;vNrm[p+1]=ny;vNrm[p+2]=nz;
   const q=(N+k)*3;vPos[q]=GW-P[p];vPos[q+1]=P[p+1];vPos[q+2]=P[p+2];vNrm[q]=-nx;vNrm[q+1]=ny;vNrm[q+2]=nz}
  clg.viewport(0,0,clothC.width,clothC.height);clg.clearColor(0,0,0,0);clg.enable(clg.DEPTH_TEST);clg.clear(clg.COLOR_BUFFER_BIT|clg.DEPTH_BUFFER_BIT);
- if(!kTex.ok)return;clg.useProgram(kP);
+ if(!kTex.ok||!kRamp.ok)return;clg.useProgram(kP);
  const at=(b,n,arr,sz)=>{clg.bindBuffer(clg.ARRAY_BUFFER,b);if(arr)clg.bufferData(clg.ARRAY_BUFFER,arr,clg.DYNAMIC_DRAW);const l=clg.getAttribLocation(kP,n);clg.enableVertexAttribArray(l);clg.vertexAttribPointer(l,sz,clg.FLOAT,false,0,0)};
  at(kPos,'p',vPos,3);at(kNrm,'n',vNrm,3);at(kUv,'uv',null,2);
  const U=n=>clg.getUniformLocation(kP,n);clg.uniform2f(U('res'),GW,GH);clg.uniform1f(U('uS'),Math.max(1,Math.round(GW*.5/260)));clg.uniform1f(U('aoK'),.22/Math.max(4,Apl));
- clg.activeTexture(clg.TEXTURE0);clg.bindTexture(clg.TEXTURE_2D,kTex);clg.uniform1i(U('T'),0);
+ clg.activeTexture(clg.TEXTURE0);clg.bindTexture(clg.TEXTURE_2D,kTex);clg.uniform1i(U('T'),0);clg.activeTexture(clg.TEXTURE1);clg.bindTexture(clg.TEXTURE_2D,kRamp);clg.uniform1i(U('RP'),1);
  clg.bindBuffer(clg.ELEMENT_ARRAY_BUFFER,kIdx);clg.drawElements(clg.TRIANGLES,kN,clg.UNSIGNED_SHORT,0);
  drawPearls();
 }
