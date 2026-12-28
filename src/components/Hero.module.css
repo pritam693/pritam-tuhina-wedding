@@ -1,0 +1,21 @@
+.hero{position:relative;min-height:100svh;background:var(--red);color:var(--ivory);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:40px;padding:60px max(20px,calc((100vw - 1180px)/2));overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 75% 50%,#ffffff08 0 6deg,transparent 6deg 12deg);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero>*{position:relative}
+.bless{font-size:clamp(22px,3vw,30px);color:var(--gold)}
+.title{font-size:clamp(46px,min(11vw,17vh),132px);margin:14px 0 6px}
+.title span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg)}
+:global(body.ready) .title span{animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}
+.amp{color:var(--gold);font-size:.7em}
+.when{font-size:clamp(18px,2.2vw,22px);margin:18px 0 28px;opacity:.95}
+.when b{color:var(--gold)}
+.arch{justify-self:center;width:min(420px,100%,calc((100svh - 90px)*.71));aspect-ratio:3/4.2;border-radius:999px 999px 24px 24px;overflow:hidden;border:6px solid var(--gold);box-shadow:0 0 0 12px #ffffff14,0 40px 80px #0006;animation:float 6s ease-in-out infinite}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.15);transition:transform 2.5s ease}
+:global(body.ready) .arch img{transform:scale(1)}
+@keyframes float{50%{transform:translateY(-14px)}}
+.cue{position:absolute;bottom:22px;left:50%;width:26px;height:42px;margin-left:-13px;border:2px solid #fff8;border-radius:20px}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:var(--gold);border-radius:2px;animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(14px);opacity:0}}
+@media(max-height:520px){.hero{padding-top:28px;padding-bottom:28px}.title{margin:6px 0 2px}.when{margin:10px 0 16px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding-top:40px;padding-bottom:80px;gap:28px}.arch{width:max(170px,min(290px,70vw,calc((100svh - 330px)*.71)));order:-1}}
+@media (prefers-reduced-motion:reduce){.title span{opacity:1;transform:none}}

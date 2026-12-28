@@ -1,0 +1,20 @@
+.rsvp{background:var(--red);color:var(--ivory);padding:90px 0;position:relative;overflow:hidden}
+.rsvp h2{color:var(--ivory)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px;align-items:center}
+.side img{border-radius:24px;border:5px solid var(--gold);transform:rotate(-3deg);box-shadow:0 30px 60px #0005;aspect-ratio:3/4;object-fit:cover;width:min(360px,100%)}
+.form{display:grid;gap:16px;margin-top:22px}
+.form label{display:grid;gap:6px;font-weight:500}
+.form input,.form select,.form textarea{font:16px var(--sans);padding:13px 16px;border-radius:14px;border:2px solid #ffffff40;background:#ffffff14;color:#fff;min-height:48px}
+.form input::placeholder,.form textarea::placeholder{color:#ffffffa0}
+.form select option{color:#222}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--gold);background:#ffffff22}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips label{display:block}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #ffffff50;cursor:pointer;transition:.25s}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:700}
+.chips input:focus-visible+span{outline:3px solid #fff}
+.done{padding:26px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff30;animation:rise .8s both}
+.done h3{font-size:32px;margin:0 0 8px}
+.done a{color:var(--gold);font-weight:700}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.side{display:none}}

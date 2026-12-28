@@ -1,0 +1,6 @@
+.foot{background:var(--deep);color:var(--ivory);text-align:center;padding:70px 20px 50px}
+.names{font:clamp(40px,7vw,64px)/1.05 var(--serif);color:var(--gold)}
+.bless{margin-top:8px;color:#ffd99a}
+.shower{margin-top:22px;background:none;border:2px solid #ffffff40;color:#fff;border-radius:999px;min-height:48px;padding:0 24px;cursor:pointer}
+.shower:hover{border-color:var(--gold)}
+.hint{display:block;margin-top:28px;opacity:.6}
